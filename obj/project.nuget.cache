@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "HBmyqsrHYUI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\willi\\OneDrive\\Desktop\\IFRO\\PV2\\trabalho-producao-leite\\trabalho-producao-leite.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\willi\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.14\\microsoft.aspnetcore.app.internal.assets.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}
