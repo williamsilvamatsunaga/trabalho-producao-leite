@@ -71,8 +71,6 @@ C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\2z8znp4szq-{0}-abdmv1u4y3-abdmv1u4y3.gz
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\pyb6g8azlm-{0}-xmryko9e6j-xmryko9e6j.gz
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\hq1m2ieh49-{0}-7d17r9czpp-7d17r9czpp.gz
-C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\4nmjfpizqs-{0}-uj2d2gazza-uj2d2gazza.gz
-C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\tihqvfw51e-{0}-uj2d2gazza-uj2d2gazza.gz
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\staticwebassets.development.json
@@ -83,3 +81,6 @@ C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\trabalho-producao-leite.pdb
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\trabalho-producao-leite.genruntimeconfig.cache
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\ref\trabalho-producao-leite.dll
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\trabalho-producao-leite.sourcelink.json
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\4nmjfpizqs-{0}-6vfsp7eefm-6vfsp7eefm.gz
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\tihqvfw51e-{0}-6vfsp7eefm-6vfsp7eefm.gz
