@@ -2,6 +2,74 @@
 
 <PageTitle>Dashboard</PageTitle>
 
-<h1>Dashboard</h1>
+<PageHeader
+    Titulo="Dashboard"
+    Descricao="Acompanhe os principais indicadores da propriedade leiteira." />
 
-<p>Bem-vindo ao Sistema de Gestão da Bovinocultura de Leite.</p>
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <Card Titulo="Total de animais">
+            <h2 class="fw-bold">@TotalAnimais</h2>
+            <small class="text-muted">
+                Animais cadastrados
+            </small>
+        </Card>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <Card Titulo="Animais em lactação">
+            <h2 class="fw-bold">@AnimaisLactacao</h2>
+            <small class="text-muted">
+                Animais produtivos
+            </small>
+        </Card>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <Card Titulo="Produção diária">
+            <h2 class="fw-bold">@ProducaoDiaria L</h2>
+            <small class="text-muted">
+                Leite produzido hoje
+            </small>
+        </Card>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <Card Titulo="Produção mensal">
+            <h2 class="fw-bold">@ProducaoMensal L</h2>
+            <small class="text-muted">
+                Leite produzido no mês
+            </small>
+        </Card>
+    </div>
+
+</div>
+
+<Card Titulo="Sobre o sistema">
+    <p>
+        O Gestão Leiteira é um sistema desenvolvido
+        para auxiliar no gerenciamento dos animais
+        e no acompanhamento da produção de leite
+        da propriedade rural.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a href="/animais/cadastro"
+           class="btn btn-success">
+            Cadastrar animal
+        </a>
+
+        <a href="/producoes/cadastro"
+           class="btn btn-outline-success">
+            Registrar produção
+        </a>
+    </div>
+</Card>
+
+@code {
+    private int TotalAnimais = 0;
+    private int AnimaisLactacao = 0;
+    private decimal ProducaoDiaria = 0;
+    private decimal ProducaoMensal = 0;
+}

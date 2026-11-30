@@ -82,5 +82,8 @@ C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\trabalho-producao-leite.genruntimeconfig.cache
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\ref\trabalho-producao-leite.dll
 C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\trabalho-producao-leite.sourcelink.json
-C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\4nmjfpizqs-{0}-6vfsp7eefm-6vfsp7eefm.gz
-C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\tihqvfw51e-{0}-6vfsp7eefm-6vfsp7eefm.gz
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\scopedcss\Components\Shared\PageHeader.razor.rz.scp.css
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\scopedcss\Components\Shared\Card.razor.rz.scp.css
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\scopedcss\Components\Shared\ConfirmDialog.razor.rz.scp.css
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\4nmjfpizqs-{0}-dhhad0mh14-dhhad0mh14.gz
+C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\obj\Debug\net10.0\compressed\tihqvfw51e-{0}-dhhad0mh14-dhhad0mh14.gz

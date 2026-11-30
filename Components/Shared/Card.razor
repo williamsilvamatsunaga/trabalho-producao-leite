@@ -1,5 +1,18 @@
-<h3>Card</h3>
+<div class="custom-card h-100">
+    @if (!string.IsNullOrWhiteSpace(Titulo))
+    {
+        <h6 class="card-title">@Titulo</h6>
+    }
+
+    <div class="card-content">
+        @ChildContent
+    </div>
+</div>
 
 @code {
-    
+    [Parameter]
+    public string Titulo { get; set; } = string.Empty;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
 }

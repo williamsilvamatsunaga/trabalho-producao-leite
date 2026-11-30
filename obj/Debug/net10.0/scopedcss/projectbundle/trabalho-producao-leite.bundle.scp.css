@@ -263,3 +263,88 @@ main[b-k50ewdw4cr] {
         opacity: 0;
     }
 }
+/* /Components/Shared/Card.razor.rz.scp.css */
+
+.custom-card[b-fwho7hvrlv] {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-title[b-fwho7hvrlv] {
+    color: #6c757d;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.card-content[b-fwho7hvrlv] {
+    color: #1b4332;
+}
+/* /Components/Shared/ConfirmDialog.razor.rz.scp.css */
+
+.dialog-overlay[b-2gz9dwiwsw] {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    padding: 16px;
+}
+
+.dialog-box[b-2gz9dwiwsw] {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.dialog-header[b-2gz9dwiwsw] {
+    padding: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.dialog-header h5[b-2gz9dwiwsw] {
+    margin: 0;
+    font-weight: 600;
+}
+
+.dialog-body[b-2gz9dwiwsw] {
+    padding: 20px;
+}
+
+.dialog-body p[b-2gz9dwiwsw] {
+    margin: 0;
+}
+
+.dialog-footer[b-2gz9dwiwsw] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #dee2e6;
+}
+/* /Components/Shared/PageHeader.razor.rz.scp.css */
+
+.page-header[b-pf3p7r1go0] {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.page-header h1[b-pf3p7r1go0] {
+    color: #1b4332;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.page-header p[b-pf3p7r1go0] {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}

@@ -1,0 +1,19 @@
+
+.custom-card[b-fwho7hvrlv] {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-title[b-fwho7hvrlv] {
+    color: #6c757d;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.card-content[b-fwho7hvrlv] {
+    color: #1b4332;
+}

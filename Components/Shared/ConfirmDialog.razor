@@ -1,5 +1,61 @@
-<h3>ConfirmDialog</h3>
+@if (Visivel)
+{
+    <div class="dialog-overlay">
+        <div class="dialog-box"
+             role="dialog"
+             aria-modal="true"
+             aria-label="@Titulo">
+
+            <div class="dialog-header">
+                <h5>@Titulo</h5>
+            </div>
+
+            <div class="dialog-body">
+                <p>@Mensagem</p>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        @onclick="Cancelar">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        @onclick="Confirmar">
+                    Confirmar
+                </button>
+            </div>
+
+        </div>
+    </div>
+}
 
 @code {
-    
+    [Parameter]
+    public bool Visivel { get; set; }
+
+    [Parameter]
+    public string Titulo { get; set; } = "Confirmação";
+
+    [Parameter]
+    public string Mensagem { get; set; } =
+        "Deseja confirmar esta operação?";
+
+    [Parameter]
+    public EventCallback OnConfirmar { get; set; }
+
+    [Parameter]
+    public EventCallback OnCancelar { get; set; }
+
+    private async Task Confirmar()
+    {
+        await OnConfirmar.InvokeAsync();
+    }
+
+    private async Task Cancelar()
+    {
+        await OnCancelar.InvokeAsync();
+    }
 }

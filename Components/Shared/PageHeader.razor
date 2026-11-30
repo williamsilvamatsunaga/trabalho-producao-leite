@@ -1,5 +1,16 @@
-<h3>PageHeader</h3>
+<div class="page-header mb-4">
+    <h1>@Titulo</h1>
+
+    @if (!string.IsNullOrWhiteSpace(Descricao))
+    {
+        <p>@Descricao</p>
+    }
+</div>
 
 @code {
-    
+    [Parameter]
+    public string Titulo { get; set; } = string.Empty;
+
+    [Parameter]
+    public string Descricao { get; set; } = string.Empty;
 }

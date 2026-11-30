@@ -75,18 +75,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/Card.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2FyZC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/ConfirmDialog.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ29uZmlybURpYWxvZy5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/PageHeader.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcUGFnZUhlYWRlci5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -102,3 +90,15 @@ build_metadata.AdditionalFiles.CssScope = b-bwuum23z2c
 [C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-i6q9bxtyv6
+
+[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/Card.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-fwho7hvrlv
+
+[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/ConfirmDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ29uZmlybURpYWxvZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-2gz9dwiwsw
+
+[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/PageHeader.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcUGFnZUhlYWRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-pf3p7r1go0
