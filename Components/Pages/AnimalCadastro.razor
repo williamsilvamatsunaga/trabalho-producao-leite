@@ -1,5 +1,96 @@
-<h3>AnimalCadastro</h3>
 
-@code {
-    
-}
+@page "/animais/cadastro"
+
+<PageTitle>Cadastrar animal</PageTitle>
+
+<PageHeader
+    Titulo="Cadastrar animal"
+    Descricao="Informe os dados do novo animal." />
+
+<Card Titulo="Informações do animal">
+
+    <div class="row g-3">
+
+        <div class="col-12 col-md-6">
+            <label for="brinco" class="form-label">
+                Identificação (brinco)
+            </label>
+
+            <input id="brinco"
+                   type="text"
+                   class="form-control"
+                   placeholder="Ex.: 004" />
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label for="nome" class="form-label">
+                Nome
+            </label>
+
+            <input id="nome"
+                   type="text"
+                   class="form-control"
+                   placeholder="Nome do animal" />
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label for="nascimento" class="form-label">
+                Data de nascimento
+            </label>
+
+            <input id="nascimento"
+                   type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label for="raca" class="form-label">
+                Raça
+            </label>
+
+            <select id="raca" class="form-select">
+                <option value="">Selecione a raça</option>
+                <option>Girolando</option>
+                <option>Holandesa</option>
+                <option>Jersey</option>
+            </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label for="status" class="form-label">
+                Status
+            </label>
+
+            <select id="status" class="form-select">
+                <option value="">Selecione o status</option>
+                <option>Lactação</option>
+                <option>Seca</option>
+                <option>Novilha</option>
+            </select>
+        </div>
+
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <button type="button"
+                class="btn btn-success"
+                disabled>
+            Salvar animal
+        </button>
+
+        <a href="/animais"
+           class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+
+    </div>
+
+    <small class="text-muted d-block mt-3">
+        O salvamento será habilitado após a integração
+        com o formulário de cadastro.
+    </small>
+
+</Card>
