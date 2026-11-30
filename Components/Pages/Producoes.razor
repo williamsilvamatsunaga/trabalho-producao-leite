@@ -7,8 +7,135 @@
 <p>Acompanhe os registros de produção de leite.</p> -->
 
 
-<PageTitle>Produção</PageTitle>
+
+<PageTitle>Produção leiteira</PageTitle>
 
 <PageHeader
     Titulo="Produção leiteira"
     Descricao="Acompanhe os registros de produção de leite." />
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-4">
+        <Card Titulo="Total de registros">
+            <h2 class="fw-bold">
+                @ProducoesDemo.Count
+            </h2>
+            <small class="text-muted">
+                Registros cadastrados
+            </small>
+        </Card>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <Card Titulo="Produção total">
+            <h2 class="fw-bold">
+                @ProducaoTotal.ToString("N1") L
+            </h2>
+            <small class="text-muted">
+                Total de leite produzido
+            </small>
+        </Card>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <Card Titulo="Média por registro">
+            <h2 class="fw-bold">
+                @MediaProducao.ToString("N1") L
+            </h2>
+            <small class="text-muted">
+                Média de litros registrados
+            </small>
+        </Card>
+    </div>
+
+</div>
+
+<div class="d-flex flex-wrap justify-content-between
+            align-items-center gap-2 mb-3">
+
+    <h5 class="mb-0">Registros de produção</h5>
+
+    <a href="/producoes/cadastro"
+       class="btn btn-success">
+        + Registrar produção
+    </a>
+
+</div>
+
+<div class="alert alert-info">
+    Dados demonstrativos para teste da interface.
+</div>
+
+<Card>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Data</th>
+                    <th>Brinco</th>
+                    <th>Animal</th>
+                    <th class="text-end">Quantidade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var producao in ProducoesDemo
+                    .OrderByDescending(p => p.Data))
+                {
+                    <tr>
+                        <td>
+                            @producao.Data.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>@producao.Brinco</td>
+
+                        <td>@producao.Animal</td>
+
+                        <td class="text-end">
+                            @producao.QuantidadeLitros.ToString("N1") L
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</Card>
+
+@code {
+    // Dados temporários para demonstração da interface.
+    private readonly List<ProducaoDemo> ProducoesDemo = new()
+    {
+        new(1, "001", "Estrela", DateTime.Today, 20.5m),
+
+        new(2, "001", "Estrela",
+            DateTime.Today.AddDays(-1), 19.0m),
+
+        new(3, "001", "Estrela",
+            DateTime.Today.AddDays(-2), 16.0m)
+    };
+
+    private decimal ProducaoTotal =>
+        ProducoesDemo.Sum(p => p.QuantidadeLitros);
+
+    private decimal MediaProducao =>
+        ProducoesDemo.Count > 0
+            ? ProducoesDemo.Average(p => p.QuantidadeLitros)
+            : 0;
+
+    private record ProducaoDemo(
+        int Id,
+        string Brinco,
+        string Animal,
+        DateTime Data,
+        decimal QuantidadeLitros
+    );
+}

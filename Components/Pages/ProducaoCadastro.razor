@@ -1,5 +1,101 @@
-<h3>ProducaoCadastro</h3>
 
-@code {
-    
-}
+@page "/producoes/cadastro"
+
+<PageTitle>Registrar produção</PageTitle>
+
+<PageHeader
+    Titulo="Registrar produção"
+    Descricao="Informe os dados da produção leiteira do animal." />
+
+<Card Titulo="Informações da produção">
+
+    <div class="row g-3">
+
+        <div class="col-12">
+
+            <label for="animal" class="form-label">
+                Animal
+            </label>
+
+            <select id="animal" class="form-select">
+
+                <option value="">
+                    Selecione o animal
+                </option>
+
+                <option value="1">
+                    001 - Estrela
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-12 col-md-6">
+
+            <label for="data" class="form-label">
+                Data da produção
+            </label>
+
+            <input id="data"
+                   type="date"
+                   class="form-control"
+                   value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+        </div>
+
+        <div class="col-12 col-md-6">
+
+            <label for="quantidade" class="form-label">
+                Quantidade produzida
+            </label>
+
+            <div class="input-group">
+
+                <input id="quantidade"
+                       type="number"
+                       class="form-control"
+                       placeholder="Ex.: 20,5"
+                       min="0.1"
+                       step="0.1" />
+
+                <span class="input-group-text">
+                    Litros
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-4 mb-0">
+
+        Informe a quantidade total de leite produzida
+        pelo animal no dia selecionado.
+
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <button type="button"
+                class="btn btn-success"
+                disabled>
+            Salvar produção
+        </button>
+
+        <a href="/producoes"
+           class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+
+    </div>
+
+    <small class="text-muted d-block mt-3">
+        O salvamento será habilitado após a integração
+        com o formulário de cadastro.
+    </small>
+
+</Card>
