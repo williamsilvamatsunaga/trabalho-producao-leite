@@ -1,104 +1,108 @@
 is_global = true
 build_property.TargetFramework = net10.0
-build_property.TargetFrameworkIdentifier = .NETCoreApp
-build_property.TargetFrameworkVersion = v10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
 build_property.ProjectTypeGuids = 
 build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
 build_property.PlatformNeutralAssembly = 
 build_property.EnforceExtendedAnalyzerRules = 
-build_property.EntryPointFilePath = 
+build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
 build_property.RootNamespace = trabalho_producao_leite
 build_property.RootNamespace = trabalho_producao_leite
-build_property.ProjectDir = C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite\
+build_property.ProjectDir = C:\Users\sampa\Documents\PVII\ProjetoFinal\trabalho-producao-leite\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\willi\OneDrive\Desktop\IFRO\PV2\trabalho-producao-leite
+build_property.MSBuildProjectDirectory = C:\Users\sampa\Documents\PVII\ProjetoFinal\trabalho-producao-leite
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/App.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/App.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/Animais.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/Animais.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBbmltYWlzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/AnimalCadastro.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/AnimalCadastro.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBbmltYWxDYWRhc3Ryby5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/AnimalDetalhes.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/AnimalDetalhes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBbmltYWxEZXRhbGhlcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/AnimalEdicao.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/AnimalEdicao.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBbmltYWxFZGljYW8ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/Counter.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/Error.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/Error.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/Home.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/NotFound.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/NotFound.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xOb3RGb3VuZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/ProducaoCadastro.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/ProducaoCadastro.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQcm9kdWNhb0NhZGFzdHJvLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/Producoes.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/Producoes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQcm9kdWNvZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Pages/Weather.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Pages/Weather.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXZWF0aGVyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Routes.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Routes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/_Imports.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Layout/MainLayout.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-k50ewdw4cr
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Layout/NavMenu.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-bwuum23z2c
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Layout/ReconnectModal.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-i6q9bxtyv6
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/Card.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Shared/Card.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ2FyZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-fwho7hvrlv
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/ConfirmDialog.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Shared/ConfirmDialog.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ29uZmlybURpYWxvZy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-2gz9dwiwsw
 
-[C:/Users/willi/OneDrive/Desktop/IFRO/PV2/trabalho-producao-leite/Components/Shared/PageHeader.razor]
+[C:/Users/sampa/Documents/PVII/ProjetoFinal/trabalho-producao-leite/Components/Shared/PageHeader.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcUGFnZUhlYWRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-pf3p7r1go0
