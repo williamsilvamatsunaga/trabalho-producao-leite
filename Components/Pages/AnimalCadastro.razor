@@ -1,86 +1,84 @@
-
 @page "/animais/cadastro"
+@using trabalho_producao_leite.Components.Models
+@using trabalho_producao_leite.Data
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppDbContext> DbFactory
 
 <PageTitle>Cadastrar animal</PageTitle>
 
 <PageHeader
-    Titulo="Cadastrar animal"
-    Descricao="Informe os dados do novo animal." />
+    Titulo="Cadastrar animal"/>
 
 <Card Titulo="Informações do animal">
 
-    <div class="row g-3">
+    <EditForm Model="@animal" OnValidSubmit="@CadastrarAnimal">
+        <DataAnnotationsValidator />
+    
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label for="brinco" class="form-label"> Identificação</label>
+                <InputText id="brinco" class="form-control"
+                           @bind-Value="animal.Identificacao"
+                           placeholder="Nome, nº do brinco..." />
+                <ValidationMessage For="@(() => animal.Identificacao)" />
+            </div>
 
-        <div class="col-12 col-md-6">
-            <label for="brinco" class="form-label">
-                Identificação (brinco)
-            </label>
+            <div class="col-12 col-md-6">
+                <label for="raca" class="form-label"> Raça </label>
+                <InputSelect id="raca" class="form-select" @bind-Value="animal.Raca">
+                    <option value="">Selecione a raça</option>
+                    <option value="Girolando">Girolando</option>
+                    <option value="Holandesa">Holandesa</option>
+                    <option value="Jersey">Jersey</option>
+                    <option value="Outra">Outra</option>
+                </InputSelect>
+            </div>
 
-            <input id="brinco"
-                   type="text"
-                   class="form-control"
-                   placeholder="Ex.: 004" />
+            <div class="col-12 col-md-6">
+                <label for="nascimento" class="form-label"> Data de nascimento </label>
+                <InputDate id="nascimento" class="form-control" @bind-Value="animal.DtNascimento" />
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="status" class="form-label"> Status </label>
+                <InputSelect id="status" class="form-select" @bind-Value="animal.Status">
+                    <option value="">Selecione o status</option>
+                    <option value="Lactação">Lactação</option>
+                    <option value="Seca">Seca</option>
+                    <option value="Novilha">Novilha</option>
+                </InputSelect>
+            </div>
         </div>
 
-        <div class="col-12 col-md-6">
-            <label for="raca" class="form-label">
-                Raça
-            </label>
-
-            <select id="raca" class="form-select">
-                <option value="">Selecione a raça</option>
-                <option>Girolando</option>
-                <option>Holandesa</option>
-                <option>Jersey</option>
-                <option>Outra</option>
-            </select>
+        <hr class="my-4" />
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-success"> Salvar animal </button>
+            @if (!string.IsNullOrEmpty(mensagemSucesso))
+            {
+                <div class="alert alert-success mt-3">
+                    @mensagemSucesso
+                </div>
+            }
+            <a href="/animais" class="btn btn-outline-secondary"> Cancelar </a>
         </div>
-
-        <div class="col-12 col-md-6">
-            <label for="nascimento" class="form-label">
-                Data de nascimento
-            </label>
-
-            <input id="nascimento"
-                   type="date"
-                   class="form-control" />
-        </div>
-        
-        <div class="col-12 col-md-6">
-            <label for="status" class="form-label">
-                Status
-            </label>
-
-            <select id="status" class="form-select">
-                <option value="">Selecione o status</option>
-                <option>Lactação</option>
-                <option>Seca</option>
-                <option>Novilha</option>
-            </select>
-        </div>
-
-    </div>
-
-    <hr class="my-4" />
-
-    <div class="d-flex flex-wrap gap-2">
-
-        <button type="button"
-                class="btn btn-success"
-                disabled>
-            Salvar animal
-        </button>
-
-        <a href="/animais"
-           class="btn btn-outline-secondary">
-            Cancelar
-        </a>
-
-    </div>
-
-    <small class="text-muted d-block mt-3">
-        O salvamento será habilitado após a integração
-        com o formulário de cadastro.
-    </small>
-
+    </EditForm>
 </Card>
+
+@code {
+    private Animal animal = new Animal();
+
+    private string mensagemSucesso = string.Empty;
+
+    private async Task CadastrarAnimal()
+    {
+        await using var context = await DbFactory.CreateDbContextAsync();
+
+        context.Animais.Add(animal);
+
+        await context.SaveChangesAsync();
+
+        mensagemSucesso = "Animal cadastrado com sucesso!";
+
+        animal = new Animal();
+    }
+}

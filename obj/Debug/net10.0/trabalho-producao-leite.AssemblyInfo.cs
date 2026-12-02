@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d368062364828701486d1261b86b4aa41c248c39")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d84d69829d3652c6d6d7f910df11c690e6408c31")]
 [assembly: System.Reflection.AssemblyProductAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyTitleAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

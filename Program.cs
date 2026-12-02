@@ -5,9 +5,10 @@ using trabalho_producao_leite.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration
-    .GetConnectionString("DefaultConnection");
+    .GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Connection string não encontrada");
 
-builder.Services.AddDbContext<AppDbContext>(options =>
+builder.Services.AddDbContextFactory<AppDbContext>(options =>
     options.UseMySql(
         connectionString,
         ServerVersion.AutoDetect(connectionString)
