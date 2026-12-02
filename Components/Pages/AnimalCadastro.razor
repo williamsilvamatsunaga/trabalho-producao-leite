@@ -1,137 +1,284 @@
+
 @page "/animais/cadastro"
 @page "/animais/editar/{Id:int}"
+@rendermode InteractiveServer
+
 @using Microsoft.AspNetCore.Components
 @using trabalho_producao_leite.Components.Models
 @using trabalho_producao_leite.Data
 @using Microsoft.EntityFrameworkCore
+
 @inject IDbContextFactory<AppDbContext> DbFactory
 
 <PageTitle>@TituloFormulario</PageTitle>
 
-<PageHeader Titulo="@TituloFormulario" />
+<PageHeader
+    Titulo="@TituloFormulario"
+    Descricao="Preencha as informações do animal." />
 
-<Card Titulo="Informações do animal">
+@if (Carregando)
+{
+    <div class="alert alert-info">
+        Carregando informações do animal...
+    </div>
+}
+else if (AnimalNaoEncontrado)
+{
+    <div class="alert alert-warning">
+        Animal não encontrado.
+    </div>
 
-    <EditForm Model="@animal" OnValidSubmit="@SalvarAnimal">
-        <DataAnnotationsValidator />
-    
-        <div class="row g-3">
-            <div class="col-12 col-md-6">
-                <label for="brinco" class="form-label"> Identificação</label>
-                <InputText id="brinco" class="form-control"
-                           @bind-Value="animal.Identificacao"
-                           placeholder="Nome, nº do brinco..." />
-                <ValidationMessage For="@(() => animal.Identificacao)" />
+    <a href="/animais" class="btn btn-outline-secondary">
+        Voltar para listagem
+    </a>
+}
+else
+{
+    <Card Titulo="Informações do animal">
+
+        <EditForm Model="@animal" OnValidSubmit="@SalvarAnimal">
+
+            <DataAnnotationsValidator />
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+                    <label for="brinco" class="form-label">
+                        Identificação
+                    </label>
+
+                    <InputText id="brinco"
+                               class="form-control"
+                               @bind-Value="animal.Identificacao"
+                               placeholder="Nome, nº do brinco..." />
+
+                    <ValidationMessage
+                        For="@(() => animal.Identificacao)" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="raca" class="form-label">
+                        Raça
+                    </label>
+
+                    <InputSelect id="raca"
+                                 class="form-select"
+                                 @bind-Value="animal.Raca">
+
+                        <option value="">Selecione a raça</option>
+                        <option value="Girolando">Girolando</option>
+                        <option value="Holandesa">Holandesa</option>
+                        <option value="Jersey">Jersey</option>
+                        <option value="Outra">Outra</option>
+
+                    </InputSelect>
+
+                    <ValidationMessage
+                        For="@(() => animal.Raca)" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="nascimento" class="form-label">
+                        Data de nascimento
+                    </label>
+
+                    <InputDate id="nascimento"
+                               class="form-control"
+                               @bind-Value="animal.DtNascimento" />
+
+                    <ValidationMessage
+                        For="@(() => animal.DtNascimento)" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="status" class="form-label">
+                        Status
+                    </label>
+
+                    <InputSelect id="status"
+                                 class="form-select"
+                                 @bind-Value="animal.Status">
+
+                        <option value="">Selecione o status</option>
+                        <option value="Lactação">Lactação</option>
+                        <option value="Seca">Seca</option>
+                        <option value="Novilha">Novilha</option>
+
+                    </InputSelect>
+
+                    <ValidationMessage
+                        For="@(() => animal.Status)" />
+                </div>
+
             </div>
 
-            <div class="col-12 col-md-6">
-                <label for="raca" class="form-label"> Raça </label>
-                <InputSelect id="raca" class="form-select" @bind-Value="animal.Raca">
-                    <option value="">Selecione a raça</option>
-                    <option value="Girolando">Girolando</option>
-                    <option value="Holandesa">Holandesa</option>
-                    <option value="Jersey">Jersey</option>
-                    <option value="Outra">Outra</option>
-                </InputSelect>
+            <hr class="my-4" />
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit"
+                        class="btn btn-success"
+                        disabled="@Salvando">
+
+                    @if (Salvando)
+                    {
+                        <text>Salvando...</text>
+                    }
+                    else if (Id.HasValue)
+                    {
+                        <text>Salvar alterações</text>
+                    }
+                    else
+                    {
+                        <text>Salvar animal</text>
+                    }
+
+                </button>
+
+                <a href="/animais"
+                   class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
             </div>
 
-            <div class="col-12 col-md-6">
-                <label for="nascimento" class="form-label"> Data de nascimento </label>
-                <InputDate id="nascimento" class="form-control" @bind-Value="animal.DtNascimento" />
-            </div>
-
-            <div class="col-12 col-md-6">
-                <label for="status" class="form-label"> Status </label>
-                <InputSelect id="status" class="form-select" @bind-Value="animal.Status">
-                    <option value="">Selecione o status</option>
-                    <option value="Lactação">Lactação</option>
-                    <option value="Seca">Seca</option>
-                    <option value="Novilha">Novilha</option>
-                </InputSelect>
-            </div>
-        </div>
-
-        <hr class="my-4" />
-        <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-success">
-                @if (Id.HasValue)
-                {
-                    <text>Salvar alterações</text>
-                }
-                else
-                {
-                    <text>Salvar animal</text>
-                }
-            </button>
             @if (!string.IsNullOrEmpty(mensagemSucesso))
             {
-                <div class="alert alert-success mt-3">
+                <div class="alert alert-success mt-3 mb-0"
+                     role="alert">
+
                     @mensagemSucesso
+
                 </div>
             }
-            <a href="/animais" class="btn btn-outline-secondary"> Cancelar </a>
-        </div>
-    </EditForm>
-</Card>
+
+            @if (!string.IsNullOrEmpty(mensagemErro))
+            {
+                <div class="alert alert-danger mt-3 mb-0"
+                     role="alert">
+
+                    @mensagemErro
+
+                </div>
+            }
+
+        </EditForm>
+
+    </Card>
+}
 
 @code {
-    private Animal animal = new Animal();
-
-    private string mensagemSucesso = string.Empty;
-    
-    private string TituloFormulario =>
-        Id.HasValue ? "Editar animal" : "Cadastrar animal";
-
     [Parameter]
     public int? Id { get; set; }
 
-    protected override async Task OnInitializedAsync()
-    {
-        if (Id.HasValue)
-        {
-            await using var context = await DbFactory.CreateDbContextAsync();
+    private Animal animal = new Animal();
 
-            animal = await context.Animais
-                         .AsNoTracking()
-                         .FirstOrDefaultAsync(a => a.IdAnimal == Id.Value)
-                     ?? new Animal();
+    private string mensagemSucesso = string.Empty;
+    private string mensagemErro = string.Empty;
+
+    private bool Salvando;
+    private bool Carregando = true;
+    private bool AnimalNaoEncontrado;
+
+    private string TituloFormulario =>
+        Id.HasValue ? "Editar animal" : "Cadastrar animal";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        Carregando = true;
+        AnimalNaoEncontrado = false;
+
+        mensagemSucesso = string.Empty;
+        mensagemErro = string.Empty;
+
+        animal = new Animal();
+
+        try
+        {
+            if (Id.HasValue)
+            {
+                await using var context =
+                    await DbFactory.CreateDbContextAsync();
+
+                var animalExistente = await context.Animais
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(a => a.IdAnimal == Id.Value);
+
+                if (animalExistente is null)
+                {
+                    AnimalNaoEncontrado = true;
+                    return;
+                }
+
+                animal = animalExistente;
+            }
+        }
+        finally
+        {
+            Carregando = false;
         }
     }
-
+    
     private async Task SalvarAnimal()
     {
-        await using var context = await DbFactory.CreateDbContextAsync();
+        if (Salvando || AnimalNaoEncontrado)
+            return;
 
-        if (Id.HasValue)
+        mensagemSucesso = string.Empty;
+        mensagemErro = string.Empty;
+
+        Salvando = true;
+
+        try
         {
-            var animalExistente = await context.Animais
-                .FindAsync(Id.Value);
+            await using var context =
+                await DbFactory.CreateDbContextAsync();
 
-            if (animalExistente is null)
+            if (Id.HasValue)
             {
-                mensagemSucesso = "Animal não encontrado.";
-                return;
+                
+                var animalExistente = await context.Animais
+                    .FindAsync(Id.Value);
+
+                if (animalExistente is null)
+                {
+                    AnimalNaoEncontrado = true;
+                    return;
+                }
+                
+                animalExistente.Identificacao = animal.Identificacao;
+                animalExistente.Raca = animal.Raca;
+                animalExistente.DtNascimento = animal.DtNascimento;
+                animalExistente.Status = animal.Status;
             }
+            else
+            {
+                context.Animais.Add(animal);
+            }
+            
+            await context.SaveChangesAsync();
 
-            animalExistente.Identificacao = animal.Identificacao;
-            animalExistente.Raca = animal.Raca;
-            animalExistente.DtNascimento = animal.DtNascimento;
-            animalExistente.Status = animal.Status;
-
-            mensagemSucesso = "Animal atualizado com sucesso!";
+            if (Id.HasValue)
+            {
+                mensagemSucesso =
+                    "Animal atualizado com sucesso!";
+            }
+            else
+            {
+                mensagemSucesso =
+                    "Animal cadastrado com sucesso!";
+                
+                animal = new Animal();
+            }
         }
-        else
+        catch (DbUpdateException)
         {
-            context.Animais.Add(animal);
-
-            mensagemSucesso = "Animal cadastrado com sucesso!";
+            mensagemErro =
+                "Não foi possível salvar o animal. Tente novamente.";
         }
-
-        await context.SaveChangesAsync();
-
-        if (!Id.HasValue)
+        finally
         {
-            animal = new Animal();
+            Salvando = false;
         }
     }
 }

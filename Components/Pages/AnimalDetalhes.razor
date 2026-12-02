@@ -2,13 +2,26 @@
 @page "/animais/detalhes/{id:int}"
 @rendermode InteractiveServer
 
+@using trabalho_producao_leite.Components.Models
+@using trabalho_producao_leite.Data
+@using Microsoft.EntityFrameworkCore
+
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject NavigationManager Navigation
+
 <PageTitle>Detalhes do animal</PageTitle>
 
 <PageHeader
     Titulo="Detalhes do animal"
     Descricao="Visualize as informações do animal selecionado." />
 
-@if (Animal is null)
+@if (Carregando)
+{
+    <div class="alert alert-info">
+        Carregando informações do animal...
+    </div>
+}
+else if (AnimalSelecionado is null)
 {
     <div class="alert alert-warning">
         Animal não encontrado.
@@ -21,17 +34,11 @@
 }
 else
 {
-    <div class="alert alert-info">
-        Registro demonstrativo.
-    </div>
-
     <Card Titulo="Informações do animal">
 
-        <h3 class="mb-1">@Animal.Nome</h3>
-
-        <p class="text-muted">
-            Brinco: @Animal.Brinco
-        </p>
+        <h3 class="mb-1">
+            @AnimalSelecionado.Identificacao
+        </h3>
 
         <hr />
 
@@ -39,22 +46,30 @@ else
 
             <div class="col-12 col-md-6">
                 <small class="text-muted">Identificador</small>
-                <p class="fw-semibold">@Animal.Id</p>
+                <p class="fw-semibold">
+                    @AnimalSelecionado.IdAnimal
+                </p>
             </div>
 
             <div class="col-12 col-md-6">
                 <small class="text-muted">Raça</small>
-                <p class="fw-semibold">@Animal.Raca</p>
+                <p class="fw-semibold">
+                    @AnimalSelecionado.Raca
+                </p>
             </div>
 
             <div class="col-12 col-md-6">
                 <small class="text-muted">Nascimento</small>
-                <p class="fw-semibold">@Animal.Nascimento</p>
+                <p class="fw-semibold">
+                    @AnimalSelecionado.DtNascimento.ToString("dd/MM/yyyy")
+                </p>
             </div>
 
             <div class="col-12 col-md-6">
                 <small class="text-muted">Status</small>
-                <p class="fw-semibold">@Animal.Status</p>
+                <p class="fw-semibold">
+                    @AnimalSelecionado.Status
+                </p>
             </div>
 
         </div>
@@ -86,75 +101,60 @@ else
     <ConfirmDialog
         Visivel="@ExibirDialogo"
         Titulo="Excluir animal"
-        Mensagem="@($"Deseja realmente excluir o animal {Animal.Nome}?")"
+        Mensagem="@($"Deseja realmente excluir o animal {AnimalSelecionado.Identificacao}?")"
         OnConfirmar="ConfirmarExclusao"
         OnCancelar="CancelarExclusao" />
-}
-
-@if (!string.IsNullOrEmpty(MensagemTeste))
-{
-    <div class="alert alert-info mt-3">
-        @MensagemTeste
-    </div>
 }
 
 @code {
     [Parameter]
     public int Id { get; set; }
 
-    private AnimalDemo? Animal;
+    private Animal? AnimalSelecionado;
     private bool ExibirDialogo;
-    private string MensagemTeste = string.Empty;
+    private bool Carregando = true;
 
-    protected override void OnParametersSet()
+    protected override async Task OnParametersSetAsync()
     {
+        Carregando = true;
         ExibirDialogo = false;
-        MensagemTeste = string.Empty;
+        AnimalSelecionado = null;
 
-        // Registros temporários para testar a rota.
-        Animal = Id switch
-        {
-            1 => new AnimalDemo(
-                1, "001", "Estrela",
-                "Girolando", "15/03/2022", "Lactação"),
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
 
-            2 => new AnimalDemo(
-                2, "002", "Mimosa",
-                "Holandesa", "20/07/2021", "Seca"),
+        AnimalSelecionado = await context.Animais
+            .AsNoTracking()
+            .FirstOrDefaultAsync(a => a.IdAnimal == Id);
 
-            3 => new AnimalDemo(
-                3, "003", "Flor",
-                "Jersey", "10/02/2025", "Novilha"),
-
-            _ => null
-        };
+        Carregando = false;
     }
 
     private void AbrirConfirmacao()
     {
         ExibirDialogo = true;
-        MensagemTeste = string.Empty;
     }
 
-    private void ConfirmarExclusao()
+    private async Task ConfirmarExclusao()
     {
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
+
+        var animal = await context.Animais.FindAsync(Id);
+
+        if (animal is not null)
+        {
+            context.Animais.Remove(animal);
+            await context.SaveChangesAsync();
+        }
+
         ExibirDialogo = false;
 
-        MensagemTeste =
-            "Confirmação recebida. Nenhum registro foi excluído.";
+        Navigation.NavigateTo("/animais");
     }
 
     private void CancelarExclusao()
     {
         ExibirDialogo = false;
     }
-
-    private record AnimalDemo(
-        int Id,
-        string Brinco,
-        string Nome,
-        string Raca,
-        string Nascimento,
-        string Status
-    );
 }
