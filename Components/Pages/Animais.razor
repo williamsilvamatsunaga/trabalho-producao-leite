@@ -1,12 +1,10 @@
 @page "/animais"
 @rendermode InteractiveServer
+@using trabalho_producao_leite.Components.Models
+@using trabalho_producao_leite.Data
+@using Microsoft.EntityFrameworkCore
 
-<!-- <PageTitle>Animais</PageTitle>
-
-<h1>Gestão de animais</h1>
-
-<p>Gerencie os animais cadastrados na propriedade.</p> -->
-
+@inject IDbContextFactory<AppDbContext> DbFactory
 
 <PageTitle>Animais</PageTitle>
 
@@ -26,115 +24,100 @@
 
 </div>
 
-<div class="alert alert-info">
-    Dados demonstrativos para teste da interface.
-</div>
-
 <Card>
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
 
             <thead class="table-light">
-                <tr>
-                    <th>Brinco</th>
-                    <th>Nome</th>
-                    <th>Raça</th>
-                    <th>Status</th>
-                    <th>Ações</th>
-                </tr>
+            <tr>
+                <th>#</th>
+                <th>Identificação</th>
+                <th>Raça</th>
+                <th>Data Nascimento</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
             </thead>
 
             <tbody>
-                @foreach (var animal in AnimaisDemo)
-                {
-                    <tr>
-                        <td>@animal.Brinco</td>
-                        <td>@animal.Nome</td>
-                        <td>@animal.Raca</td>
-                        <td>@animal.Status</td>
-
-                        <td>
-                            <div class="d-flex flex-wrap gap-2">
-
-                                <a href="@($"/animais/detalhes/{animal.Id}")"
-                                   class="btn btn-outline-primary btn-sm">
-                                    Detalhes
-                                </a>
-
-                                <a href="@($"/animais/editar/{animal.Id}")"
-                                   class="btn btn-outline-warning btn-sm">
-                                    Editar
-                                </a>
-
-                                <button type="button"
-                                        class="btn btn-outline-danger btn-sm"
-                                        @onclick="() => AbrirConfirmacao(animal.Nome)">
-                                    Excluir
-                                </button>
-
-                            </div>
-                        </td>
-                    </tr>
-                }
+            @foreach (var animal in ListaAnimais)
+            {
+                <tr>
+                    <td>@animal.IdAnimal</td>
+                    <td>@animal.Identificacao</td>
+                    <td>@animal.Raca</td>
+                    <td>@animal.DtNascimento.ToString("dd/MM/yyyy")</td>    
+                    <td>@animal.Status</td>
+                    <td>
+                        <a href="@($"/animais/editar/{animal.IdAnimal}")"
+                           class="btn btn-outline-warning btn-sm">
+                            Editar
+                        </a> 
+                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                @onclick="() => AbrirConfirmacao(animal)">
+                            Excluir
+                        </button>
+                    </td>
+                </tr>
+            }
             </tbody>
-
         </table>
     </div>
+    
 </Card>
-
-@if (!string.IsNullOrEmpty(MensagemTeste))
-{
-    <div class="alert alert-info mt-3">
-        @MensagemTeste
-    </div>
-}
-
 <ConfirmDialog
     Visivel="@ExibirDialogo"
     Titulo="Excluir animal"
-    Mensagem="@($"Deseja realmente excluir o animal {AnimalSelecionado}?")"
+    Mensagem="@($"Deseja realmente excluir o animal {AnimalSelecionado?.Identificacao}?")"
     OnConfirmar="ConfirmarExclusao"
     OnCancelar="CancelarExclusao" />
 
 @code {
-    // Dados temporários !!
-    private readonly List<AnimalDemo> AnimaisDemo = new()
-    {
-        new(1, "001", "Estrela", "Girolando", "Lactação"),
-        new(2, "002", "Mimosa", "Holandesa", "Seca"),
-        new(3, "003", "Flor", "Jersey", "Novilha")
-    };
-
+    private List<Animal> ListaAnimais = new();
     private bool ExibirDialogo;
-    private string AnimalSelecionado = string.Empty;
-    private string MensagemTeste = string.Empty;
+    private Animal? AnimalSelecionado;
 
-    private void AbrirConfirmacao(string nome)
+    protected override async Task OnInitializedAsync()
     {
-        AnimalSelecionado = nome;
+        await using var context = await DbFactory.CreateDbContextAsync();
+
+        ListaAnimais = await context.Animais
+            .AsNoTracking()
+            .OrderBy(a => a.Identificacao)
+            .ToListAsync();
+    }
+    private void AbrirConfirmacao(Animal animal)
+    {
+        AnimalSelecionado = animal;
         ExibirDialogo = true;
-        MensagemTeste = string.Empty;
     }
-
-    private void ConfirmarExclusao()
+    private async Task ConfirmarExclusao()
     {
+        if (AnimalSelecionado is null)
+            return;
+
+        await using var context = await DbFactory.CreateDbContextAsync();
+
+        var animal = await context.Animais
+            .FindAsync(AnimalSelecionado.IdAnimal);
+
+        if (animal is not null)
+        {
+            context.Animais.Remove(animal);
+
+            await context.SaveChangesAsync();
+
+            ListaAnimais.RemoveAll(a =>
+                a.IdAnimal == AnimalSelecionado.IdAnimal);
+        }
+
         ExibirDialogo = false;
-
-        MensagemTeste =
-            "Confirmação recebida. Nenhum registro foi excluído.";
+        AnimalSelecionado = null;
     }
-
     private void CancelarExclusao()
     {
         ExibirDialogo = false;
-        MensagemTeste = string.Empty;
+        AnimalSelecionado = null;
     }
-
-    private record AnimalDemo(
-        int Id,
-        string Brinco,
-        string Nome,
-        string Raca,
-        string Status
-    );
 }
+

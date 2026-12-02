@@ -1,17 +1,18 @@
 @page "/animais/cadastro"
+@page "/animais/editar/{Id:int}"
+@using Microsoft.AspNetCore.Components
 @using trabalho_producao_leite.Components.Models
 @using trabalho_producao_leite.Data
 @using Microsoft.EntityFrameworkCore
 @inject IDbContextFactory<AppDbContext> DbFactory
 
-<PageTitle>Cadastrar animal</PageTitle>
+<PageTitle>@TituloFormulario</PageTitle>
 
-<PageHeader
-    Titulo="Cadastrar animal"/>
+<PageHeader Titulo="@TituloFormulario" />
 
 <Card Titulo="Informações do animal">
 
-    <EditForm Model="@animal" OnValidSubmit="@CadastrarAnimal">
+    <EditForm Model="@animal" OnValidSubmit="@SalvarAnimal">
         <DataAnnotationsValidator />
     
         <div class="row g-3">
@@ -52,7 +53,16 @@
 
         <hr class="my-4" />
         <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-success"> Salvar animal </button>
+            <button type="submit" class="btn btn-success">
+                @if (Id.HasValue)
+                {
+                    <text>Salvar alterações</text>
+                }
+                else
+                {
+                    <text>Salvar animal</text>
+                }
+            </button>
             @if (!string.IsNullOrEmpty(mensagemSucesso))
             {
                 <div class="alert alert-success mt-3">
@@ -68,17 +78,60 @@
     private Animal animal = new Animal();
 
     private string mensagemSucesso = string.Empty;
+    
+    private string TituloFormulario =>
+        Id.HasValue ? "Editar animal" : "Cadastrar animal";
 
-    private async Task CadastrarAnimal()
+    [Parameter]
+    public int? Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id.HasValue)
+        {
+            await using var context = await DbFactory.CreateDbContextAsync();
+
+            animal = await context.Animais
+                         .AsNoTracking()
+                         .FirstOrDefaultAsync(a => a.IdAnimal == Id.Value)
+                     ?? new Animal();
+        }
+    }
+
+    private async Task SalvarAnimal()
     {
         await using var context = await DbFactory.CreateDbContextAsync();
 
-        context.Animais.Add(animal);
+        if (Id.HasValue)
+        {
+            var animalExistente = await context.Animais
+                .FindAsync(Id.Value);
+
+            if (animalExistente is null)
+            {
+                mensagemSucesso = "Animal não encontrado.";
+                return;
+            }
+
+            animalExistente.Identificacao = animal.Identificacao;
+            animalExistente.Raca = animal.Raca;
+            animalExistente.DtNascimento = animal.DtNascimento;
+            animalExistente.Status = animal.Status;
+
+            mensagemSucesso = "Animal atualizado com sucesso!";
+        }
+        else
+        {
+            context.Animais.Add(animal);
+
+            mensagemSucesso = "Animal cadastrado com sucesso!";
+        }
 
         await context.SaveChangesAsync();
 
-        mensagemSucesso = "Animal cadastrado com sucesso!";
-
-        animal = new Animal();
+        if (!Id.HasValue)
+        {
+            animal = new Animal();
+        }
     }
 }
