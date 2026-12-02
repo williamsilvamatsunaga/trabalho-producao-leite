@@ -1,0 +1,86 @@
+
+@page "/producoes/detalhes/{Id:int}"
+@rendermode InteractiveServer
+
+@using Microsoft.EntityFrameworkCore
+@using trabalho_producao_leite.Components.Models
+@using trabalho_producao_leite.Data
+
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<PageTitle>Detalhes da produção</PageTitle>
+
+<h3>Detalhes da produção</h3>
+
+<a href="/producoes" class="btn btn-secondary mb-3">
+    Voltar ao histórico
+</a>
+
+@if (Producao is null)
+{
+    <p>Produção não encontrada.</p>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <p>
+                <strong>Data:</strong>
+                @Producao.DtProducao.ToString("dd/MM/yyyy")
+            </p>
+
+            <p>
+                <strong>Descrição:</strong>
+                @Producao.Descricao
+            </p>
+
+            <h5>
+                Total produzido:
+                @Producao.Producoes.Sum(p => p.Quantidade).ToString("N2")
+                litros
+            </h5>
+        </div>
+    </div>
+
+    <h4>Produção por animal</h4>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Identificação</th>
+                <th>Raça</th>
+                <th>Quantidade (litros)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Producao.Producoes)
+            {
+                <tr>
+                    <td>@item.Animal.Identificacao</td>
+                    <td>@item.Animal.Raca</td>
+                    <td>@item.Quantidade.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private ProducaoDiaria? Producao;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
+
+        Producao = await context.Producoes
+            .AsNoTracking()
+            .Include(p => p.Producoes)
+                .ThenInclude(ap => ap.Animal)
+            .FirstOrDefaultAsync(p => p.IdProducao == Id);
+    }
+}

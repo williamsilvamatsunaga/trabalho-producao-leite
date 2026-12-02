@@ -1,141 +1,126 @@
 @page "/producoes"
+@rendermode InteractiveServer
 
-<!-- <PageTitle>Produção</PageTitle>
+@using Microsoft.EntityFrameworkCore
+@using trabalho_producao_leite.Components.Models
+@using trabalho_producao_leite.Data
+@using trabalho_producao_leite.Components.Shared
 
-<h1>Produção leiteira</h1>
+@inject IDbContextFactory<AppDbContext> DbFactory
 
-<p>Acompanhe os registros de produção de leite.</p> -->
+<PageTitle>Histórico de produção</PageTitle>
 
+<h3>Histórico de produção</h3>
 
+<a href="/producoes/cadastro"
+   class="btn btn-success mb-3">
+    Registrar produção
+</a>
 
-<PageTitle>Produção leiteira</PageTitle>
+@if (ListaProducoes.Count == 0)
+{
+    <p>Nenhuma produção registrada.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Total produzido (litros)</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
 
-<PageHeader
-    Titulo="Produção leiteira"
-    Descricao="Acompanhe os registros de produção de leite." />
+        <tbody>
+        @foreach (var producao in ListaProducoes)
+        {
+            <tr>
+                <td>
+                    @producao.DtProducao.ToString("dd/MM/yyyy")
+                </td>
 
-<div class="row g-3 mb-4">
+                <td>
+                    @producao.Descricao
+                </td>
 
-    <div class="col-12 col-md-4">
-        <Card Titulo="Total de registros">
-            <h2 class="fw-bold">
-                @ProducoesDemo.Count
-            </h2>
-            <small class="text-muted">
-                Registros cadastrados
-            </small>
-        </Card>
-    </div>
-
-    <div class="col-12 col-md-4">
-        <Card Titulo="Produção total">
-            <h2 class="fw-bold">
-                @ProducaoTotal.ToString("N1") L
-            </h2>
-            <small class="text-muted">
-                Total de leite produzido
-            </small>
-        </Card>
-    </div>
-
-    <div class="col-12 col-md-4">
-        <Card Titulo="Média por registro">
-            <h2 class="fw-bold">
-                @MediaProducao.ToString("N1") L
-            </h2>
-            <small class="text-muted">
-                Média de litros registrados
-            </small>
-        </Card>
-    </div>
-
-</div>
-
-<div class="d-flex flex-wrap justify-content-between
-            align-items-center gap-2 mb-3">
-
-    <h5 class="mb-0">Registros de produção</h5>
-
-    <a href="/producoes/cadastro"
-       class="btn btn-success">
-        + Registrar produção
-    </a>
-
-</div>
-
-<div class="alert alert-info">
-    Dados demonstrativos para teste da interface.
-</div>
-
-<Card>
-
-    <div class="table-responsive">
-
-        <table class="table table-hover align-middle mb-0">
-
-            <thead class="table-light">
-                <tr>
-                    <th>Data</th>
-                    <th>Brinco</th>
-                    <th>Animal</th>
-                    <th class="text-end">Quantidade</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                @foreach (var producao in ProducoesDemo
-                    .OrderByDescending(p => p.Data))
-                {
-                    <tr>
-                        <td>
-                            @producao.Data.ToString("dd/MM/yyyy")
-                        </td>
-
-                        <td>@producao.Brinco</td>
-
-                        <td>@producao.Animal</td>
-
-                        <td class="text-end">
-                            @producao.QuantidadeLitros.ToString("N1") L
-                        </td>
-                    </tr>
-                }
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</Card>
-
+                <td>
+                    @producao.Producoes.Sum(p => p.Quantidade)
+                </td>
+                <td>
+                    <a href="@($"/producoes/detalhes/{producao.IdProducao}")"
+                       class="btn btn-outline-primary btn-sm">
+                        Detalhes
+                    </a>
+                    <a href="@($"/producoes/editar/{producao.IdProducao}")"
+                       class="btn btn-outline-warning btn-sm">
+                        Editar
+                    </a>
+                    <button class="btn btn-outline-danger btn-sm"
+                            @onclick="() => AbrirConfirmacao(producao)">
+                        Excluir
+                    </button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<ConfirmDialog
+    Visivel="@ExibirDialogo"
+    Titulo="Excluir produção"
+    Mensagem="@($"Deseja realmente excluir a produção de {ProducaoSelecionada?.DtProducao:dd/MM/yyyy}?")"
+    OnConfirmar="ConfirmarExclusao"
+    OnCancelar="CancelarExclusao" />
 @code {
-    // Dados temporários para demonstração da interface.
-    private readonly List<ProducaoDemo> ProducoesDemo = new()
+    private List<ProducaoDiaria> ListaProducoes = new();
+    private bool ExibirDialogo;
+    private ProducaoDiaria? ProducaoSelecionada;
+    private void AbrirConfirmacao(ProducaoDiaria producao)
     {
-        new(1, "001", "Estrela", DateTime.Today, 20.5m),
+        ProducaoSelecionada = producao;
+        ExibirDialogo = true;
+    }
+    private void CancelarExclusao()
+    {
+        ExibirDialogo = false;
+        ProducaoSelecionada = null;
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
 
-        new(2, "001", "Estrela",
-            DateTime.Today.AddDays(-1), 19.0m),
+        ListaProducoes = await context.Producoes
+            .AsNoTracking()
+            .Include(p => p.Producoes)
+            .OrderByDescending(p => p.DtProducao)
+            .ToListAsync();
+    }
+    private async Task ConfirmarExclusao()
+    {
+        if (ProducaoSelecionada is null)
+            return;
+        
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
 
-        new(3, "001", "Estrela",
-            DateTime.Today.AddDays(-2), 16.0m)
-    };
+        var producao = await context.Producoes
+            .Include(p => p.Producoes)
+            .FirstOrDefaultAsync(
+                p => p.IdProducao == ProducaoSelecionada.IdProducao
+            );
 
-    private decimal ProducaoTotal =>
-        ProducoesDemo.Sum(p => p.QuantidadeLitros);
-
-    private decimal MediaProducao =>
-        ProducoesDemo.Count > 0
-            ? ProducoesDemo.Average(p => p.QuantidadeLitros)
-            : 0;
-
-    private record ProducaoDemo(
-        int Id,
-        string Brinco,
-        string Animal,
-        DateTime Data,
-        decimal QuantidadeLitros
-    );
+        if (producao is not null)
+        {
+            context.Producoes.Remove(producao);
+            await context.SaveChangesAsync();
+            ListaProducoes.RemoveAll(
+                p => p.IdProducao == producao.IdProducao
+            );
+        }
+        ExibirDialogo = false;
+        ProducaoSelecionada = null;
+    }
 }

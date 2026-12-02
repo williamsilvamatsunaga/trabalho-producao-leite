@@ -1,4 +1,8 @@
 ﻿@page "/"
+@using Microsoft.EntityFrameworkCore
+@using trabalho_producao_leite.Data
+
+@inject IDbContextFactory<AppDbContext> DbFactory
 
 <PageTitle>Dashboard</PageTitle>
 
@@ -46,14 +50,7 @@
 
 </div>
 
-<Card Titulo="Sobre o sistema">
-    <p>
-        O Gestão Leiteira é um sistema desenvolvido
-        para auxiliar no gerenciamento dos animais
-        e no acompanhamento da produção de leite
-        da propriedade rural.
-    </p>
-
+<Card>
     <div class="d-flex flex-wrap gap-2">
         <a href="/animais/cadastro"
            class="btn btn-success">
@@ -72,4 +69,46 @@
     private int AnimaisLactacao = 0;
     private decimal ProducaoDiaria = 0;
     private decimal ProducaoMensal = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
+
+        // Total de animais cadastrados
+        TotalAnimais = await context.Animais
+            .CountAsync();
+
+        // Total de animais em lactação
+        AnimaisLactacao = await context.Animais
+            .CountAsync(a => a.Status == "Lactação");
+
+        // Data atual
+        var hoje = DateTime.Today;
+        var amanha = hoje.AddDays(1);
+
+        // Primeiro dia do mês
+        var inicioMes = new DateTime(
+            hoje.Year,
+            hoje.Month,
+            1
+        );
+
+        // Primeiro dia do próximo mês
+        var inicioProximoMes = inicioMes.AddMonths(1);
+
+        // Produção diária
+        ProducaoDiaria = await context.Producoes
+            .Where(p => p.DtProducao >= hoje &&
+                        p.DtProducao < amanha)
+            .SelectMany(p => p.Producoes)
+            .SumAsync(p => (decimal?)p.Quantidade) ?? 0;
+
+        // Produção mensal
+        ProducaoMensal = await context.Producoes
+            .Where(p => p.DtProducao >= inicioMes &&
+                        p.DtProducao < inicioProximoMes)
+            .SelectMany(p => p.Producoes)
+            .SumAsync(p => (decimal?)p.Quantidade) ?? 0;
+    }
 }

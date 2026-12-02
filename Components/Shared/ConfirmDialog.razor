@@ -1,61 +1,44 @@
 @if (Visivel)
 {
-    <div class="dialog-overlay">
-        <div class="dialog-box"
-             role="dialog"
-             aria-modal="true"
-             aria-label="@Titulo">
+    <div class="modal d-block" tabindex="-1"
+         style="background-color: rgba(0,0,0,0.5);">
 
-            <div class="dialog-header">
-                <h5>@Titulo</h5>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">@Titulo</h5>
+                </div>
+
+                <div class="modal-body">
+                    <p>@Mensagem</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary"
+                            @onclick="OnCancelar">
+                        Cancelar
+                    </button>
+
+                    <button class="btn btn-danger"
+                            @onclick="OnConfirmar">
+                        Excluir
+                    </button>
+                </div>
+
             </div>
-
-            <div class="dialog-body">
-                <p>@Mensagem</p>
-            </div>
-
-            <div class="dialog-footer">
-                <button type="button"
-                        class="btn btn-secondary"
-                        @onclick="Cancelar">
-                    Cancelar
-                </button>
-
-                <button type="button"
-                        class="btn btn-danger"
-                        @onclick="Confirmar">
-                    Confirmar
-                </button>
-            </div>
-
         </div>
     </div>
 }
 
 @code {
-    [Parameter]
-    public bool Visivel { get; set; }
+    [Parameter] public bool Visivel { get; set; }
 
-    [Parameter]
-    public string Titulo { get; set; } = "Confirmação";
+    [Parameter] public string Titulo { get; set; } = string.Empty;
 
-    [Parameter]
-    public string Mensagem { get; set; } =
-        "Deseja confirmar esta operação?";
+    [Parameter] public string Mensagem { get; set; } = string.Empty;
 
-    [Parameter]
-    public EventCallback OnConfirmar { get; set; }
+    [Parameter] public EventCallback OnConfirmar { get; set; }
 
-    [Parameter]
-    public EventCallback OnCancelar { get; set; }
-
-    private async Task Confirmar()
-    {
-        await OnConfirmar.InvokeAsync();
-    }
-
-    private async Task Cancelar()
-    {
-        await OnCancelar.InvokeAsync();
-    }
+    [Parameter] public EventCallback OnCancelar { get; set; }
 }

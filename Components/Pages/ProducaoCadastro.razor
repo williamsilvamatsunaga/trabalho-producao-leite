@@ -1,101 +1,160 @@
 
 @page "/producoes/cadastro"
+@page "/producoes/editar/{Id:int}"
+@rendermode InteractiveServer
+@using Microsoft.EntityFrameworkCore
+@using trabalho_producao_leite.Components.Models
+@using trabalho_producao_leite.Data
 
-<PageTitle>Registrar produção</PageTitle>
+@inject IDbContextFactory<AppDbContext> DbFactory
 
-<PageHeader
-    Titulo="Registrar produção"
-    Descricao="Informe os dados da produção leiteira do animal." />
+<PageTitle>@TituloFormulario</PageTitle>
 
-<Card Titulo="Informações da produção">
+<h3>@TituloFormulario</h3>
+<div class="mb-3">
+    <label class="form-label">Data da produção</label>
+    <input type="date" class="form-control" @bind="DataProducao" />
+</div>
 
-    <div class="row g-3">
+<div class="mb-3">
+    <label class="form-label">Descrição</label>
+    <input type="text" class="form-control" @bind="Descricao" />
+</div>
 
-        <div class="col-12">
+@if (ListaAnimais.Count == 0)
+    {
+        <p>Nenhum animal em lactação encontrado.</p>
+    }
+    else
+    {
+        @foreach (var animal in ListaAnimais)
+        {
+            <div class="mb-3">
+                <label class="form-label">
+                    @animal.Identificacao - @animal.Raca
+                </label>
 
-            <label for="animal" class="form-label">
-                Animal
-            </label>
-
-            <select id="animal" class="form-select">
-
-                <option value="">
-                    Selecione o animal
-                </option>
-
-                <option value="1">
-                    001 - Estrela
-                </option>
-
-            </select>
-
-        </div>
-
-        <div class="col-12 col-md-6">
-
-            <label for="data" class="form-label">
-                Data da produção
-            </label>
-
-            <input id="data"
-                   type="date"
-                   class="form-control"
-                   value="@DateTime.Today.ToString("yyyy-MM-dd")" />
-
-        </div>
-
-        <div class="col-12 col-md-6">
-
-            <label for="quantidade" class="form-label">
-                Quantidade produzida
-            </label>
-
-            <div class="input-group">
-
-                <input id="quantidade"
-                       type="number"
-                       class="form-control"
-                       placeholder="Ex.: 20,5"
-                       min="0.1"
-                       step="0.1" />
-
-                <span class="input-group-text">
-                    Litros
-                </span>
-
+                <input type="number" class="form-control" step="0.01"
+                       min="0" @bind="Quantidades[animal.IdAnimal]" />
             </div>
-
+        }
+    }
+    <h5 class="mt-4">
+        Total produzido: @TotalProduzido.ToString("N2") litros
+    </h5>
+<button class="btn btn-success" @onclick="SalvarProducao">
+     @(Id.HasValue ? "Salvar alterações" : "Salvar produção")
+</button>
+<a href="/producoes" class="btn btn-outline-secondary">
+    Cancelar
+</a>
+    @if (!string.IsNullOrEmpty(Mensagem))
+    {
+        <div class="alert alert-success mt-3">
+            @Mensagem
         </div>
+    }
 
-    </div>
+@code {
+    private List<Animal> ListaAnimais = new();
+    private Dictionary<int, decimal> Quantidades = new();
+    private decimal TotalProduzido => Quantidades.Values.Sum();
+    private DateTime DataProducao = DateTime.Today;
+    private string Descricao = "Produção diária";
+    private string Mensagem = string.Empty;
+    [Parameter]
+    public int? Id { get; set; }
+    private string TituloFormulario =>
+        Id.HasValue ? "Editar produção" : "Cadastrar produção";
 
-    <div class="alert alert-info mt-4 mb-0">
+    protected override async Task OnInitializedAsync()
+    {
+        await using var context =
+            await DbFactory.CreateDbContextAsync();
 
-        Informe a quantidade total de leite produzida
-        pelo animal no dia selecionado.
+        ListaAnimais = await context.Animais
+            .AsNoTracking()
+            .Where(a => a.Status == "Lactação")
+            .OrderBy(a => a.Identificacao)
+            .ToListAsync();
 
-    </div>
+        foreach (var animal in ListaAnimais)
+        {
+            Quantidades[animal.IdAnimal] = 0;
+        }
 
-    <hr class="my-4" />
+        if (Id.HasValue)
+        {
+            var producao = await context.Producoes
+                .AsNoTracking()
+                .Include(p => p.Producoes)
+                .FirstOrDefaultAsync(p => p.IdProducao == Id.Value);
+            if (producao is null)
+                return;
+            DataProducao = producao.DtProducao;
+            Descricao = producao.Descricao;
 
-    <div class="d-flex flex-wrap gap-2">
+            foreach (var item in producao.Producoes)
+            {
+                Quantidades[item.IdAnimal] = item.Quantidade;
+            }
+        }
+    }
+    private async Task SalvarProducao()
+    {
+        if (TotalProduzido <= 0)
+        {
+            Mensagem = "Informe uma produção maior que zero.";
+            return;
+        }
+        await using var context = await DbFactory.CreateDbContextAsync();
+        await using var transacao = await context.Database.BeginTransactionAsync();
+        ProducaoDiaria producao;
+        if (Id.HasValue)
+        {
+            producao = await context.Producoes
+                .Include(p => p.Producoes)
+                .FirstOrDefaultAsync(p => p.IdProducao == Id.Value);
+            if (producao is null)
+            {
+                Mensagem = "Produção não encontrada.";
+                return;
+            }
+            producao.DtProducao = DataProducao;
+            producao.Descricao = Descricao;
+            context.AnimaisProducoes.RemoveRange(
+                producao.Producoes
+            );
+        }
+        else
+        {
+            producao = new ProducaoDiaria
+            {
+                DtProducao = DataProducao,
+                Descricao = Descricao
+            };
+            context.Producoes.Add(producao);
+        }
+        await context.SaveChangesAsync();
+        foreach (var item in Quantidades)
+        {
+            if (item.Value > 0)
+            {
+                context.AnimaisProducoes.Add(
+                    new AnimalProducao
+                    {
+                        IdAnimal = item.Key,
+                        IdProducao = producao.IdProducao,
+                        Quantidade = item.Value
+                    }
+                );
+            }
+        }
+        await context.SaveChangesAsync();
+        await transacao.CommitAsync();
+        Mensagem = Id.HasValue
+            ? "Produção atualizada com sucesso!"
+            : "Produção cadastrada com sucesso!";
+    }
 
-        <button type="button"
-                class="btn btn-success"
-                disabled>
-            Salvar produção
-        </button>
-
-        <a href="/producoes"
-           class="btn btn-outline-secondary">
-            Cancelar
-        </a>
-
-    </div>
-
-    <small class="text-muted d-block mt-3">
-        O salvamento será habilitado após a integração
-        com o formulário de cadastro.
-    </small>
-
-</Card>
+}

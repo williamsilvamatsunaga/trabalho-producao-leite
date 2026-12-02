@@ -63,14 +63,18 @@
                     <text>Salvar animal</text>
                 }
             </button>
-            @if (!string.IsNullOrEmpty(mensagemSucesso))
-            {
-                <div class="alert alert-success mt-3">
-                    @mensagemSucesso
-                </div>
-            }
-            <a href="/animais" class="btn btn-outline-secondary"> Cancelar </a>
+
+            <a href="/animais" class="btn btn-outline-secondary">
+                Cancelar
+            </a>
         </div>
+
+        @if (!string.IsNullOrEmpty(mensagemSucesso))
+        {
+            <div class="alert alert-success mt-3" role="alert">
+                @mensagemSucesso
+            </div>
+        }
     </EditForm>
 </Card>
 

@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("1703b5eb-bc23-4067-9637-9a4a75ad003f")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d31020184417b52751981316a78e6789d41d18b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+517d364b88e2fdfd14d1afc36925bd43701c118f")]
 [assembly: System.Reflection.AssemblyProductAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyTitleAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

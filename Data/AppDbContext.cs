@@ -33,7 +33,7 @@ public class AppDbContext: DbContext
             .HasForeignKey(ap => ap.IdAnimal);
 
         modelBuilder.Entity<AnimalProducao>()
-            .HasOne(ap => ap.Producao)
+            .HasOne(ap => ap.ProducaoDiaria)
             .WithMany(p => p.Producoes)
             .HasForeignKey(ap => ap.IdProducao);
 
