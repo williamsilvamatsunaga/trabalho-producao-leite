@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+517d364b88e2fdfd14d1afc36925bd43701c118f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+24c4d213b7ea3028e977b7958fb3ee21574c4370")]
 [assembly: System.Reflection.AssemblyProductAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyTitleAttribute("trabalho-producao-leite")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
